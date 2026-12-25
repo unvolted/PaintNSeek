@@ -87,7 +87,7 @@ export class Game {
   /** Attach view and HUD to a prepared run. */
   begin(run: Run) {
     if (this.run) this.endRun();
-    this.menu.show(null); this.run = run; const q = this.store.data.settings;
+    this.over(null); this.menu.show(null); this.run = run; const q = this.store.data.settings;
     this.view = new RunView(run, this.models, this.stage.scene, this.rig, { flashes: q.flashes, numbers: q.numbers, shadows: q.quality !== 'low' });
     this.view.numbers.enabled = q.numbers; this.stage.renderer.shadowMap.needsUpdate = true;
     this.hud = new Hud(run); this.show(this.hud.root); this.rig.reset(run.player.yaw);
@@ -96,7 +96,7 @@ export class Game {
     this.hud.banner(run.opt.map === 'greenhouse' ? 'Overgrown Greenhouse' : 'Harbor Town', 'Find the boss gate before dawn', 3.5);
   }
   private track(): TrackId | null { const r = this.run!; return r.state === 'won' ? null : r.boss ? 'boss' : r.endless ? 'endless' : r.opt.map === 'greenhouse' ? 'greenhouse' : 'harbor'; }
-  private endRun() { this.sound.slideAt(0);  this.view?.dispose(); this.run?.dispose(); this.view = null; this.run = null; this.hud = null; this.paused = false; this.input.capture(false); this.loop.timeScale = 1; }
+  private endRun() { this.sound.slideAt(0); this.view?.dispose(); this.run?.dispose(); this.view = null; this.run = null; this.hud = null; this.paused = false; this.input.capture(false); this.loop.timeScale = 1; }
   private choose(i: number) { if (!this.run?.choices) return; this.run.choose(i); this.over(null); this.shownChoices = null; if (!this.run.pending) this.input.capture(true); }
   private reroll() { if (this.run?.reroll()) this.showChoices(); }
   private showChoices() { this.shownChoices = this.run!.choices; this.over(upgradeScreen(this.run!, (i) => this.choose(i), () => this.reroll())); }

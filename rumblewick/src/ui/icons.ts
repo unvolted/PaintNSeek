@@ -61,7 +61,7 @@ const ART: Record<string, string> = {
   coins: c(17, 29, 13, Y) + c(31, 19, 13, A) + p('M31 13l4 6-4 6-4-6z', Y), coins2: c(24, 24, 15, Y) + p('M24 17l5 7-5 7-5-7z', A),
   heal: p('M7 17h27v12c0 8-5 12-13 12S7 37 7 29z', R) + p('M34 20c9-1 8 12-1 11M13 11c2-3-1-4 1-7M21 11c2-3-1-4 1-7M29 11c2-3-1-4 1-7'),
   lock: p('M9 21h30v22H9z', Y) + p('M15 21v-7c0-12 18-12 18 0v7', 'none', 'stroke-width="5"') + c(24, 31, 3.500, K),
-  reroll: p('M39 19C36 9 22 5 13 13M9 29c3 10 17 14 26 6', 'none', 'stroke-width="5"') + p('M7 17l3-12 9 9zM41 31l-3 12-9-9z', Y),
+  reroll: p('M39 19C36 9 22 5 13 13M9 29c3 10 17 14 26 6', 'none', 'stroke-width="7"') + p('M39 19C36 9 22 5 13 13M9 29c3 10 17 14 26 6', 'none', `stroke="${A}" stroke-width="3"`) + p('M7 17l3-12 9 9zM41 31l-3 12-9-9z', Y),
   gate: p('M6 44V20C6 9 14 4 24 4s18 5 18 16v24h-9V21c0-6-4-9-9-9s-9 3-9 9v23z', S) + c(24, 26, 5, R) + p('M24 31v13', 'none'),
 };
 const cache = new Map<string, string>();

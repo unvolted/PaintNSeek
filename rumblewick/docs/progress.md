@@ -63,3 +63,11 @@ Does not: a mortal bot rarely survives past minute five. That is a balance matte
 Works: effects with three variations and pitch jitter, XP notes that rise with the pickup streak, a slide loop that follows speed, panning and distance, a limit of 26 voices, separate music and effects volume, music for the menu, both maps, the boss and the endless night. Checked in Chromium by reading the mixer state through a whole run: every file loaded, every track switched, no console problems.
 
 Does not: the shipped audio is a synthesized stand-in. ElevenLabs generation waits for the owner's approval. Levels and spectra were measured, but nobody has listened to the mix.
+
+## Phase 8: interface, unlocks, saving
+
+Works: main menu, hero and map choice, upgrade cards, pause with full statistics, results, workshop, settings. Every screen was viewed in Chromium. The map cards show pictures taken from the game (`tools/cards.mjs`). `tests/save.test.ts` covers damaged, blocked and full storage. In the browser, purchases and settings survived a reload, a damaged save produced a notice and a fresh start, and the game stayed playable with storage blocked.
+
+Fixed on the way: item notices covered the settings panel, and the reroll icon was too dark.
+
+Does not: the game needs a keyboard and mouse. Touch and gamepads are not supported.

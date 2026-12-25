@@ -116,6 +116,6 @@ export function settingsScreen(store: SaveStore, apply: () => void, close: () =>
   return h('section.screen.overlay.settings', {}, h('h2.title', {}, 'Settings'), h('div.opts', {},
     h('div.panel', {}, h('h3', {}, 'Sound'), slide('Music', 'music', 0, 1, 0.05, pct), slide('Effects', 'sfx', 0, 1, 0.05, pct), h('h3', {}, 'Comfort'), slide('Screen shake', 'shake', 0, 1, 0.1, pct), flip('Bright flashes', 'flashes', 'Turn off to soften hit flashes and rings'), flip('Damage numbers', 'numbers')),
     h('div.panel', {}, h('h3', {}, 'Camera'), slide('Mouse speed', 'sensitivity', 0.2, 3, 0.05, (v) => v.toFixed(2)), slide('Field of view', 'fov', 55, 95, 1, (v) => v + '°'), flip('Invert vertical look', 'invertY'), h('h3', {}, 'Picture'), h('div.opt', {}, h('label', { for: 'set-q' }, 'Quality', h('small', {}, 'Shadows change on the next run')), q),
-      h('h3', {}, 'Keys'), h('p.keys', {}, h('kbd', {}, 'W A S D'), ' move ', h('kbd', {}, 'Space'), ' jump ', h('kbd', {}, 'Shift'), ' slide ', h('kbd', {}, 'E'), ' use ', h('kbd', {}, 'Esc'), ' pause'))),
+      h('h3', {}, 'Keys'), h('p.keys', {}, ...[['W A S D', 'move'], ['Space', 'jump'], ['Shift', 'slide'], ['E', 'use'], ['Esc', 'pause']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))))),
     h('footer', {}, btn('Done', close, 'main'), wipe));
 }
