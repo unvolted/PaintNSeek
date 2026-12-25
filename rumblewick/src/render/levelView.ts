@@ -103,7 +103,7 @@ export class LevelView {
         }`.replace(/#include/g, '\n#include'),
       fragmentShader: `uniform float t; uniform vec3 c, h; varying vec3 w; #include <fog_pars_fragment>
         void main(){ float a = sin(w.x * .9 + t * .8 + sin(w.z * .7 + t * .5) * 1.4) * sin(w.z * 1.3 - t * .6 + sin(w.x * .6) * 1.2);
-          float s = smoothstep(.72, .8, a) * .7 + smoothstep(.3, .36, a) * .12; gl_FragColor = vec4(mix(c, h, s), .86); #include <colorspace_fragment> #include <fog_fragment>
+          float s = smoothstep(.84, .9, a) * .55 + smoothstep(.3, .36, a) * .1; gl_FragColor = vec4(mix(c, h, s), .86); #include <colorspace_fragment> #include <fog_fragment>
         }`.replace(/#include/g, '\n#include').replace(/> *(?=\n)/g, '>\n'),
     }));
     const m = new THREE.Mesh(mergeGeometries(geos), mat); m.renderOrder = 1; this.group.add(m); this.disposables.push(m.geometry, mat);

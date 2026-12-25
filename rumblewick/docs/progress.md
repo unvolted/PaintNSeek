@@ -45,3 +45,13 @@ Does not: harbor town photographs could not be downloaded, so that subject was s
 Works: all weapons, both bosses and all elites were also looked at in Chromium on a bare arena. Fixed on the way: starting a run while another was open leaked the old one, and leaving pointer lock from inside the game was mistaken for a pause request.
 
 Does not: health and damage values are first guesses until phase 9.
+
+## Phase 6: maps, chests, shrines, gate, timer
+
+Both maps are generated from a seed. `src/world/reach.ts` builds a walk graph of every standing place and keeps only spots with a round trip between start, objective and boss gate. A layout that fails is replaced by the next variation.
+
+Checked: `tests/maps.test.ts` (24 seeds per map, plaza flat and empty, same seed gives same level), `tests/walk.test.ts` (the real hero with real collision walks and jumps to every chest, shrine and gate on six seeds), `tests/game.test.ts` (a bot wins on both maps; without a boss kill the night turns endless and kills).
+
+Fixed on the way: heroes could be wedged between a roof ramp and the house wall; thin parapets were invisible to the walk check; the canvas went blank for one frame whenever the resolution adapted.
+
+Does not: a mortal bot rarely survives past minute five. That is a balance matter for phase 9.

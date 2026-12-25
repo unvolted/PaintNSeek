@@ -135,6 +135,7 @@ export class Game {
   }
   private frame(alpha: number, dt: number) {
     const r = this.run, v = this.view;
+    this.stage.adapt(this.loop.frameMs, dt); // resizing clears the canvas, so it must happen before drawing
     if (r && v && this.mode !== 'menu') {
       if (this.mode === 'run' && !this.paused && !r.choices) this.rig.look2d(this.input.dx, this.input.dy);
       const frozen = this.paused || !!r.choices || this.mode === 'results', d = frozen ? 0 : dt * this.loop.timeScale;
@@ -147,7 +148,7 @@ export class Game {
       if (this.mode === 'run') this.hud!.update(dt, this.rig.yaw);
       this.stage.render(this.rig.cam);
     } else { this.menu.update(dt); this.stage.render(this.menu.cam); }
-    this.stage.adapt(this.loop.frameMs, dt); this.input.endFrame();
+    this.input.endFrame();
   }
   applySettings() {
     const s = this.store.data.settings, R = this.rig;

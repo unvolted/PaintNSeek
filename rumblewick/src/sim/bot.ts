@@ -1,11 +1,13 @@
 import type { Run } from './run';
 import type { Intent } from './player';
 import { Loot, Tele } from './pools';
+import { Reach, type Node } from '../world/reach';
 
 /** Simple test player: runs from crowds, picks up loot, opens chests, wakes the boss at a set time. */
 export class Bot {
   it: Intent & { use: boolean } = { x: 0, z: 0, jump: false, slide: false, use: false };
   private a = 0; private jumpT = 0; private slideT = 0; private stuck = 0; private side = 1;
+  private reach: Reach | null = null; private route: Node[] | null = null; private routeT = 0; private routeTo = '';
   constructor(private run: Run, public bossAt = 480, public skill = 1) {}
   step() {
     const r = this.run, p = r.player, en = r.en, it = this.it;
@@ -54,14 +56,25 @@ export class Bot {
     it.use = !!r.near && r.near.ok && (r.near.kind === 'chest' || (r.near.kind === 'gate' && r.time > this.bossAt) || (r.near.kind === 'shrine' && r.hp > r.stats.maxHp * 0.75)) && r.tickNo % 4 < 2;
     return it;
   }
+  /** Direction along a planned route. Straight lines end in house walls. */
+  private travel(x: number, y: number, z: number, w: number) {
+    const p = this.run.player, key = x.toFixed(0) + ',' + z.toFixed(0);
+    this.reach ??= new Reach(this.run.def);
+    if ((--this.routeT <= 0 || key !== this.routeTo) && p.grounded) { this.route = this.reach.path(this.reach.at(p.x, p.z, p.y), this.reach.at(x, z, y)); this.routeT = 150; this.routeTo = key; }
+    const R = this.route;
+    while (R && R.length > 1 && Math.hypot(R[0].x - p.x, R[0].z - p.z) < 1.3) R.shift();
+    const n = R?.[Math.min(2, R.length - 1)] ?? { x, y, z }, d = Math.hypot(n.x - p.x, n.z - p.z) || 1;
+    if (R?.length && R[0].y - p.y > 0.42 && p.grounded && this.jumpT <= 0) this.jumpT = 18;
+    return { x: (n.x - p.x) / d, z: (n.z - p.z) / d, w };
+  }
   private goal(): { x: number; z: number; w: number } | null {
     const r = this.run, p = r.player;
     const to = (x: number, z: number, w: number) => { const d = Math.hypot(x - p.x, z - p.z) || 1; return { x: (x - p.x) / d, z: (z - p.z) / d, w }; };
     if (r.boss) { const e = r.en, d = Math.hypot(e.x[r.boss.i] - p.x, e.z[r.boss.i] - p.z); return to(e.x[r.boss.i], e.z[r.boss.i], d > 9 ? 5 : d < 6 ? -5 : 0); }
-    if (r.time > this.bossAt && r.gate.state === 'idle') return to(r.gate.x, r.gate.z, 9);
+    if (r.time > this.bossAt && r.gate.state === 'idle') return this.travel(r.gate.x, r.gate.y, r.gate.z + 3, 9);
     let b = null, bd = 1e9;
     if (r.coins >= r.chestCost) for (const c of r.chests) { const d = Math.hypot(c.x - p.x, c.z - p.z); if (!c.open && d < bd) { bd = d; b = c; } }
-    if (b && bd < 70) return to(b.x, b.z, 5);
+    if (b && bd < 70) return this.travel(b.x, (b as unknown as { y: number }).y, b.z, 5);
     for (let i = 0; i < r.loot.n; i++) { const d = Math.hypot(r.loot.x[i] - p.x, r.loot.z[i] - p.z) - (r.loot.kind[i] === Loot.Xp ? 0 : 3); if (d < bd) { bd = d; b = { x: r.loot.x[i], z: r.loot.z[i] }; } }
     if (b && bd < 40) return to(b.x, b.z, 3.2);
     const e = r.nearest(p.x, p.y, p.z, 30);
