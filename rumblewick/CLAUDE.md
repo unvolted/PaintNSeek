@@ -12,6 +12,7 @@ npm run balance    # headless bot runs, prints win rate and power curve
 npm run perf       # simulation cost with 500 enemies
 npm run models     # rebuild every GLB, .blend and review render (BPY_PYTHON=python with the bpy module)
 npm run audio:synth     # rebuild the built-in synthesized audio (free)
+python3 tools/audio/plan.py   # rewrite docs/audio-plan.md from src/data/audio.json
 node tools/play.mjs     # drive the built game in Chromium, save screenshots, fail on console errors
 ```
 

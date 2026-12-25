@@ -55,3 +55,11 @@ Checked: `tests/maps.test.ts` (24 seeds per map, plaza flat and empty, same seed
 Fixed on the way: heroes could be wedged between a roof ramp and the house wall; thin parapets were invisible to the walk check; the canvas went blank for one frame whenever the resolution adapted.
 
 Does not: a mortal bot rarely survives past minute five. That is a balance matter for phase 9.
+
+## Phase 7: audio
+
+`src/data/audio.json` lists 39 effects and 5 music tracks with prompts, volumes and limits. `docs/audio-plan.md` is written from it and gives the ElevenLabs cost. `npm run audio:synth` builds all 84 files offline from oscillators and noise.
+
+Works: effects with three variations and pitch jitter, XP notes that rise with the pickup streak, a slide loop that follows speed, panning and distance, a limit of 26 voices, separate music and effects volume, music for the menu, both maps, the boss and the endless night. Checked in Chromium by reading the mixer state through a whole run: every file loaded, every track switched, no console problems.
+
+Does not: the shipped audio is a synthesized stand-in. ElevenLabs generation waits for the owner's approval. Levels and spectra were measured, but nobody has listened to the mix.

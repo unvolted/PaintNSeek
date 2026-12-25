@@ -1,0 +1,389 @@
+{
+ "voices": 26,
+ "sfx": {
+  "jump": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.5,
+   "cap": 2,
+   "gap": 0.05,
+   "use": "Hero jumps (air jumps play higher)",
+   "prompt": "Short springy hop, small coiled spring and cloth, dry, close"
+  },
+  "land": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.55,
+   "cap": 2,
+   "gap": 0.08,
+   "use": "Hero lands, louder after long falls",
+   "prompt": "Boots landing on cobblestone, short thud with a little grit, dry"
+  },
+  "slide": {
+   "seconds": 3,
+   "variants": 1,
+   "volume": 0.4,
+   "cap": 1,
+   "gap": 0,
+   "use": "Loop while sliding, pitch follows speed",
+   "prompt": "Leather soles sliding over smooth stone, steady even scrape, seamless loop",
+   "loop": true
+  },
+  "splash": {
+   "seconds": 1,
+   "variants": 1,
+   "volume": 0.5,
+   "cap": 1,
+   "gap": 0.3,
+   "use": "Hero enters water",
+   "prompt": "Small splash into a shallow canal, one hit"
+  },
+  "w_bees": {
+   "seconds": 0.7,
+   "variants": 3,
+   "volume": 0.3,
+   "cap": 2,
+   "gap": 0.3,
+   "use": "Bee Orbit release",
+   "prompt": "Small angry cluster of bees passing close, short swell"
+  },
+  "w_anchor": {
+   "seconds": 0.8,
+   "variants": 3,
+   "volume": 0.5,
+   "cap": 2,
+   "gap": 0.15,
+   "use": "Anchor Swing",
+   "prompt": "Heavy iron anchor on a chain swung in a circle, one low whoosh with chain rattle"
+  },
+  "w_letters": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.35,
+   "cap": 3,
+   "gap": 0.06,
+   "use": "Ricochet Letters throw",
+   "prompt": "Stiff paper envelope flicked through the air, crisp and short"
+  },
+  "w_foghorn": {
+   "seconds": 1.4,
+   "variants": 3,
+   "volume": 0.55,
+   "cap": 1,
+   "gap": 0.3,
+   "use": "Foghorn Blast",
+   "prompt": "Short comic blast of an old brass ship horn, low and round"
+  },
+  "w_soap": {
+   "seconds": 0.6,
+   "variants": 3,
+   "volume": 0.3,
+   "cap": 1,
+   "gap": 0.4,
+   "use": "Soap Trail starts a new patch",
+   "prompt": "Wet soap squirt with small bubbles popping"
+  },
+  "w_mortar": {
+   "seconds": 0.8,
+   "variants": 3,
+   "volume": 0.5,
+   "cap": 2,
+   "gap": 0.12,
+   "use": "Chimney Mortar launch",
+   "prompt": "Hollow brick chimney thump, puff of soot, low pop"
+  },
+  "w_kite": {
+   "seconds": 0.8,
+   "variants": 3,
+   "volume": 0.4,
+   "cap": 2,
+   "gap": 0.1,
+   "use": "Lightning Kite strike",
+   "prompt": "Quick electric crackle with a small thunder snap"
+  },
+  "w_ladle": {
+   "seconds": 0.7,
+   "variants": 3,
+   "volume": 0.4,
+   "cap": 2,
+   "gap": 0.12,
+   "use": "Boomerang Ladle throw",
+   "prompt": "Metal ladle spinning through the air, fluttering whoosh with a light ring"
+  },
+  "boom": {
+   "seconds": 1.1,
+   "variants": 3,
+   "volume": 0.55,
+   "cap": 3,
+   "gap": 0.07,
+   "use": "Explosions and shockwaves",
+   "prompt": "Compact brick and dust explosion, warm low end, no long tail"
+  },
+  "hit": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.26,
+   "cap": 5,
+   "gap": 0.035,
+   "use": "Weapon hits an enemy",
+   "prompt": "Dull knock on hollow wood and porcelain, very short"
+  },
+  "crit": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.42,
+   "cap": 3,
+   "gap": 0.06,
+   "use": "Critical hit",
+   "prompt": "Bright crack on porcelain with a short metallic ping"
+  },
+  "death": {
+   "seconds": 0.6,
+   "variants": 3,
+   "volume": 0.34,
+   "cap": 5,
+   "gap": 0.035,
+   "use": "Enemy breaks",
+   "prompt": "Small household object breaking apart, ceramic and wood bits, short"
+  },
+  "elite": {
+   "seconds": 1.2,
+   "variants": 1,
+   "volume": 0.55,
+   "cap": 1,
+   "gap": 0.5,
+   "use": "Elite enemy arrives",
+   "prompt": "Brass bell struck once with a menacing low growl of wood"
+  },
+  "shoot": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.3,
+   "cap": 3,
+   "gap": 0.08,
+   "use": "Candlestick fires",
+   "prompt": "Small wax fireball puff, soft ignition"
+  },
+  "hurt": {
+   "seconds": 0.6,
+   "variants": 3,
+   "volume": 0.6,
+   "cap": 2,
+   "gap": 0.15,
+   "use": "Hero takes damage",
+   "prompt": "Muffled bump and a short surprised rattle, no voice"
+  },
+  "heal": {
+   "seconds": 0.8,
+   "variants": 1,
+   "volume": 0.45,
+   "cap": 1,
+   "gap": 0.3,
+   "use": "Hero drinks tea",
+   "prompt": "Warm sip and soft chime, comforting"
+  },
+  "xp": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.3,
+   "cap": 6,
+   "gap": 0.03,
+   "use": "XP pickup, rises in pitch with each quick pickup",
+   "prompt": "Tiny glass bead tap, clean, single note C6"
+  },
+  "coin": {
+   "seconds": 0.5,
+   "variants": 3,
+   "volume": 0.36,
+   "cap": 4,
+   "gap": 0.04,
+   "use": "Coin pickup",
+   "prompt": "Small brass coin clink, single"
+  },
+  "level": {
+   "seconds": 1.6,
+   "variants": 1,
+   "volume": 0.6,
+   "cap": 1,
+   "gap": 0.5,
+   "use": "Level up",
+   "prompt": "Music box flourish going up, clockwork spring winding, bright ending"
+  },
+  "chest": {
+   "seconds": 1.6,
+   "variants": 1,
+   "volume": 0.6,
+   "cap": 1,
+   "gap": 0.3,
+   "use": "Chest opens",
+   "prompt": "Old wooden chest unlocks and creaks open, coins shift, short shimmer"
+  },
+  "item": {
+   "seconds": 1,
+   "variants": 1,
+   "volume": 0.5,
+   "cap": 1,
+   "gap": 0.3,
+   "use": "Item found",
+   "prompt": "Two warm bell notes with a small ratchet click"
+  },
+  "shrine": {
+   "seconds": 1.8,
+   "variants": 1,
+   "volume": 0.6,
+   "cap": 1,
+   "gap": 0.4,
+   "use": "Shrine used",
+   "prompt": "Deep singing bowl with whispering clock ticks"
+  },
+  "smash": {
+   "seconds": 0.7,
+   "variants": 3,
+   "volume": 0.45,
+   "cap": 3,
+   "gap": 0.06,
+   "use": "Urn breaks",
+   "prompt": "Clay jar smashing on stone, short"
+  },
+  "boss_warn": {
+   "seconds": 4,
+   "variants": 1,
+   "volume": 0.8,
+   "cap": 1,
+   "gap": 1,
+   "use": "Boss gate opens",
+   "prompt": "Giant clock groaning awake, heavy gears, three deep chimes"
+  },
+  "slam": {
+   "seconds": 1,
+   "variants": 3,
+   "volume": 0.55,
+   "cap": 3,
+   "gap": 0.08,
+   "use": "Boss attack lands",
+   "prompt": "Huge wooden furniture foot stomping on stone, deep"
+  },
+  "roar": {
+   "seconds": 2,
+   "variants": 1,
+   "volume": 0.7,
+   "cap": 1,
+   "gap": 1,
+   "use": "Boss enters second phase",
+   "prompt": "Clock springs snapping and piano strings struck at once, furious"
+  },
+  "boss_dead": {
+   "seconds": 3,
+   "variants": 1,
+   "volume": 0.8,
+   "cap": 1,
+   "gap": 1,
+   "use": "Boss breaks",
+   "prompt": "Grandfather clock collapsing, gears scattering, last chime fading"
+  },
+  "beat": {
+   "seconds": 0.5,
+   "variants": 1,
+   "volume": 0.4,
+   "cap": 1,
+   "gap": 0.1,
+   "use": "Metronome beat in the piano fight",
+   "prompt": "Single wooden metronome tick, dry"
+  },
+  "rush": {
+   "seconds": 1.6,
+   "variants": 1,
+   "volume": 0.55,
+   "cap": 1,
+   "gap": 1,
+   "use": "Rush of enemies begins",
+   "prompt": "Many crockery pieces rattling closer, rising"
+  },
+  "endless": {
+   "seconds": 3,
+   "variants": 1,
+   "volume": 0.8,
+   "cap": 1,
+   "gap": 1,
+   "use": "Timer ends, endless waves begin",
+   "prompt": "Cracked church bell and wind, ominous"
+  },
+  "revive": {
+   "seconds": 1.8,
+   "variants": 1,
+   "volume": 0.7,
+   "cap": 1,
+   "gap": 1,
+   "use": "Second Midnight saves the hero",
+   "prompt": "Reversed clock chime bursting into a bright strike"
+  },
+  "player_death": {
+   "seconds": 2.4,
+   "variants": 1,
+   "volume": 0.75,
+   "cap": 1,
+   "gap": 1,
+   "use": "Hero falls",
+   "prompt": "Lantern topples, glass clinks, a clock slowly runs down and stops"
+  },
+  "ui_hover": {
+   "seconds": 0.5,
+   "variants": 1,
+   "volume": 0.18,
+   "cap": 1,
+   "gap": 0.03,
+   "use": "Pointer over a button",
+   "prompt": "Soft tiny wooden tick"
+  },
+  "ui_click": {
+   "seconds": 0.5,
+   "variants": 1,
+   "volume": 0.4,
+   "cap": 1,
+   "gap": 0.04,
+   "use": "Button pressed",
+   "prompt": "Small brass switch click"
+  },
+  "ui_buy": {
+   "seconds": 1,
+   "variants": 1,
+   "volume": 0.5,
+   "cap": 1,
+   "gap": 0.1,
+   "use": "Workshop purchase",
+   "prompt": "Ratchet winding three clicks and a cash drawer bell"
+  }
+ },
+ "music": {
+  "menu": {
+   "seconds": 60,
+   "bpm": 96,
+   "volume": 0.55,
+   "prompt": "Instrumental only. Relaxed clockwork ticking in waltz time, soft accordion, plucked strings, round bass. A crooked harbor town at midnight, sleepy, curious, slightly spooky. Seamless loop."
+  },
+  "harbor": {
+   "seconds": 90,
+   "bpm": 148,
+   "volume": 0.5,
+   "prompt": "Instrumental only. Fast clockwork percussion, accordion, plucked strings, heavy bass. Rolling sea-town chase, minor key, playful and mischievous, constant drive, seamless loop."
+  },
+  "greenhouse": {
+   "seconds": 90,
+   "bpm": 138,
+   "volume": 0.5,
+   "prompt": "Instrumental only. Fast clockwork percussion, accordion, plucked strings, heavy bass. Humid moonlit jungle of glass and leaves, dorian mode, bubbling plucked patterns, sly accordion, seamless loop."
+  },
+  "boss": {
+   "seconds": 75,
+   "bpm": 164,
+   "volume": 0.58,
+   "prompt": "Instrumental only. Fast clockwork percussion, accordion, plucked strings, heavy bass. Frantic duel with a giant clock, hammering low bass, stabbing accordion, tolling bell accents, seamless loop."
+  },
+  "endless": {
+   "seconds": 75,
+   "bpm": 176,
+   "volume": 0.58,
+   "prompt": "Instrumental only. Fast clockwork percussion, accordion, plucked strings, heavy bass. The night refuses to end: relentless, growing panic, chromatic accordion runs, distorted bass, seamless loop."
+  }
+ }
+}

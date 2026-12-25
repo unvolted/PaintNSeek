@@ -28,7 +28,7 @@ export function menuScreen(store: SaveStore, go: Go): HTMLElement {
 export function selectScreen(store: SaveStore, go: Go, start: (hero: string, map: MapId) => void, preview: (hero: string) => void): HTMLElement {
   const s = store.data; let hero = s.lastHero, map = s.lastMap as MapId;
   const info = h('div.hero-info'), heroes = h('div.pick-row'), maps = h('div.map-row');
-  const buy = (cost: number, list: string[], id: string) => { if (s.cogs < cost || list.includes(id)) return false; s.cogs -= cost; list.push(id); store.write(); return true; };
+  const buy = (cost: number, list: string[], id: string) => { if (s.cogs < cost || list.includes(id)) return false; s.cogs -= cost; list.push(id); store.write(); dispatchEvent(new Event('rw-buy')); return true; };
   const goBtn = btn('Start the night', () => start(hero, map), 'main'), purse = h('div.purse');
   const draw = () => {
     clear(purse).append(cogs(s.cogs));
@@ -88,7 +88,7 @@ export function unlockScreen(store: SaveStore, go: Go): HTMLElement {
   const body = h('div.shop'), purse = h('div.purse');
   const draw = () => {
     const s = store.data, top = body.scrollTop; clear(purse).append(cogs(s.cogs));
-    const pay = (c: number, f: () => void) => () => { if (s.cogs < c) return; s.cogs -= c; f(); store.write(); draw(); };
+    const pay = (c: number, f: () => void) => () => { if (s.cogs < c) return; s.cogs -= c; f(); store.write(); dispatchEvent(new Event('rw-buy')); draw(); };
     const tile = (ic: string, name: string, text: string, cost: number | null, act: () => void, pips = '') => h(`div.tile${cost === null ? '.owned' : ''}` as 'div', {}, h('span', { html: icon(ic) }), h('div', {}, h('b', {}, name), h('p', {}, text), pips ? h('i.pips', {}, pips) : null), cost === null ? h('span.have', {}, pips ? 'Full' : 'Yours') : btn(String(cost), act, s.cogs >= cost ? 'buy' : 'cant'));
     clear(body).append(
       h('h3', {}, 'Permanent perks'), h('div.tiles', {}, ...PERKS.map((p) => { const n = s.perks[p.id] ?? 0, full = n >= p.ranks, c = full ? null : perkCost(p, n); return tile(p.icon, p.name, p.text, c, pay(c ?? 0, () => (s.perks[p.id] = n + 1)), '●'.repeat(n) + '○'.repeat(p.ranks - n)); })),

@@ -11,7 +11,7 @@
     "balance": "vite-node tools/balance.ts",
     "perf": "vite-node tools/perf.ts",
     "models": "${BPY_PYTHON:-python3} art-source/build_all.py",
-    "audio:synth": "python3 tools/synth_audio.py"
+    "audio:synth": "python3 tools/audio/synth.py && python3 tools/audio/master.py"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
