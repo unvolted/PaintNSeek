@@ -38,12 +38,12 @@ export class LevelView {
 
     const by = new Map<string, LevelDef['props']>();
     for (const p of def.props) { const l = by.get(p.m); if (l) l.push(p); else by.set(p.m, [p]); }
-    const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
+    const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), eu = new THREE.Euler(0, 0, 0, 'YXZ'), c = new THREE.Color();
     for (const [name, list] of by) for (const part of models.parts(name)) {
       const im = new THREE.InstancedMesh(part.geo, part.glass ? flatMaterial('none', { transparent: true, opacity: 0.42, side: THREE.DoubleSide }) : name.startsWith('soft_') ? this.sway() : mat, list.length);
       list.forEach((p, i) => {
         const s = p.sx ?? 1;
-        im.setMatrixAt(i, mt.compose(new THREE.Vector3(p.x, p.y, p.z), q.setFromAxisAngle(up, p.yaw), new THREE.Vector3(s, p.sy ?? s, p.sz ?? s)));
+        im.setMatrixAt(i, mt.compose(new THREE.Vector3(p.x, p.y, p.z), q.setFromEuler(eu.set(-(p.pitch ?? 0), p.yaw, 0)), new THREE.Vector3(s, p.sy ?? s, p.sz ?? s)));
         im.setColorAt(i, c.set(p.tint ?? 0xffffff));
       });
       im.castShadow = !part.glass; im.receiveShadow = true; im.computeBoundingSphere();

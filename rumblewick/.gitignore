@@ -3,3 +3,4 @@ dist/
 .env
 *.blend1
 shots/
+__pycache__/

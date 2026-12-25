@@ -2,7 +2,8 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import { Terrain } from './terrain';
 import { Solid, Span, boundR, colliderFor, column } from './solids';
 
-export interface Prop { m: string; x: number; y: number; z: number; yaw: number; sx?: number; sy?: number; sz?: number; tint?: number }
+/** `pitch` tilts the local +z end upwards, in radians. */
+export interface Prop { m: string; x: number; y: number; z: number; yaw: number; pitch?: number; sx?: number; sy?: number; sz?: number; tint?: number }
 export interface Lamp { x: number; y: number; z: number; r: number; k: number }
 export interface Spot { x: number; y: number; z: number; yaw: number }
 

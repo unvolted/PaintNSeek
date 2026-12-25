@@ -29,3 +29,11 @@ Does not: enemies and heroes are plain shapes until phase 4.
 | Draw submission | 1.4 ms | 1.1 ms |
 
 Main-thread work is far below the 16.7 ms budget. The GPU side could not be measured, because this container only has a software renderer.
+
+## Phase 4: references, art bible, models
+
+`npm run models` builds 79 models with Blender 5.3 as a Python module. Every model was rendered from the front, side and back, and the heroes were also rendered once per clip. Fixes after inspection: Maud's lantern bars crossed her eyes, the candlestick was redesigned as a one-eyed tripod, leaf and canopy surfaces flickered, the coat lapel floated, the letter flap pointed away from the envelope.
+
+Works: three skinned heroes with six clips each, six enemies, two jointed bosses, all pickups, projectiles, shrines, buildings and plants. `tests/assets.test.ts` checks clips, joints and triangle budgets. Seen in Chromium on the test map without console problems.
+
+Does not: harbor town photographs could not be downloaded, so that subject was studied from text (`docs/references.md`). Buildings and plants are not placed yet.

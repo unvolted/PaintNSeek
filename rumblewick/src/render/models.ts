@@ -29,7 +29,7 @@ export class Models {
     const hit = this.cache.get(name);
     if (hit) return hit;
     const r = this.raw.get(name);
-    if (!r) return this.stub(name);
+    if (!r) throw new Error('model not loaded: ' + name);
     r.scene.updateMatrixWorld(true);
     const solid: THREE.BufferGeometry[] = [], glass: THREE.BufferGeometry[] = [];
     r.scene.traverse((o) => { if (o instanceof THREE.Mesh) { const m = o.material as THREE.MeshStandardMaterial; (m.name.startsWith('glass') ? glass : solid).push(bake(o, o.matrixWorld)); } });
@@ -39,18 +39,12 @@ export class Models {
     this.cache.set(name, out);
     return out;
   }
-  /** Plain shapes until the Blender models arrive in phase 4. */
-  private stub(name: string): Part[] {
-    const g = name === 'link' || name === 'gem' || name === 'bee' ? new THREE.IcosahedronGeometry(0.18) : new THREE.CapsuleGeometry(0.45, 0.5, 2, 7);
-    const q = g.index ? g.toNonIndexed() : g; q.deleteAttribute('uv'); if (name.length > 4 || name === 'maud') q.translate(0, 0.7, 0); q.computeVertexNormals();
-    const out = [{ geo: complete(q, name === 'maud' ? '#f2b447' : name === 'gem' ? '#6fe3c4' : '#5fa3a8'), glass: false }]; this.cache.set(name, out); return out;
-  }
   geo(name: string): THREE.BufferGeometry { return this.parts(name)[0].geo; }
 
   /** Skinned character with one merged mesh, or a node hierarchy for jointed bosses. */
   rig(name: string, mat: THREE.Material): Rig {
     const r = this.raw.get(name);
-    if (!r) { const root = new THREE.Group(); root.add(new THREE.Mesh(this.geo(name), mat)); return { root, clips: [] }; }
+    if (!r) throw new Error('model not loaded: ' + name);
     const skins: THREE.SkinnedMesh[] = [];
     r.scene.traverse((o) => { if (o instanceof THREE.SkinnedMesh) skins.push(o); });
     if (skins.length) {
@@ -68,9 +62,16 @@ export class Models {
       const root = new THREE.Group(); root.add(arm, mesh);
       return { root, clips: r.clips };
     }
-    const root = r.scene.clone(true), list: THREE.Mesh[] = [];
-    root.traverse((o) => { if (o instanceof THREE.Mesh) list.push(o); });
-    for (const m of list) { m.geometry = bake(m, null); m.material = mat; m.frustumCulled = false; }
+    const root = r.scene.clone(true), nodes: THREE.Object3D[] = [];
+    root.traverse((o) => nodes.push(o));
+    // A node with several materials arrives as a group of meshes named m_<node>. Merge them so each joint is one draw call.
+    for (const o of nodes) {
+      const own = o instanceof THREE.Mesh ? [o] : (o.children.filter((c) => c instanceof THREE.Mesh && c.name.startsWith('m_')) as THREE.Mesh[]);
+      if (!own.length || (o instanceof THREE.Mesh && o.name.startsWith('m_'))) continue;
+      const g = mergeGeometries(own.map((m) => bake(m, null)));
+      if (o instanceof THREE.Mesh) { o.geometry = g; o.material = mat; o.frustumCulled = false; }
+      else { own.forEach((m) => m.removeFromParent()); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; o.add(m); }
+    }
     return { root, clips: r.clips };
   }
 }
