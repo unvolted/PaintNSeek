@@ -1,0 +1,30 @@
+{
+  "name": "rumblewick",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "balance": "vite-node tools/balance.ts",
+    "perf": "vite-node tools/perf.ts",
+    "models": "python3 art-source/build_all.py",
+    "audio:synth": "python3 tools/synth_audio.py"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/caprasimo": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}
