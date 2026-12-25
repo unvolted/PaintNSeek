@@ -81,7 +81,8 @@ export class Game {
   }
   /** Attach view and HUD to a prepared run. */
   begin(run: Run) {
-    this.endRun(); this.menu.show(null); this.run = run; const q = this.store.data.settings;
+    if (this.run) this.endRun();
+    this.menu.show(null); this.run = run; const q = this.store.data.settings;
     this.view = new RunView(run, this.models, this.stage.scene, this.rig, { flashes: q.flashes, numbers: q.numbers, shadows: q.quality !== 'low' });
     this.view.numbers.enabled = q.numbers; this.stage.renderer.shadowMap.needsUpdate = true;
     this.hud = new Hud(run); this.show(this.hud.root); this.rig.reset(run.player.yaw);

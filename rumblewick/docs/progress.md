@@ -37,3 +37,11 @@ Main-thread work is far below the 16.7 ms budget. The GPU side could not be meas
 Works: three skinned heroes with six clips each, six enemies, two jointed bosses, all pickups, projectiles, shrines, buildings and plants. `tests/assets.test.ts` checks clips, joints and triangle budgets. Seen in Chromium on the test map without console problems.
 
 Does not: harbor town photographs could not be downloaded, so that subject was studied from text (`docs/references.md`). Buildings and plants are not placed yet.
+
+## Phase 5: weapons, passives, items, enemies, bosses
+
+`tests/bosses.test.ts` checks that both bosses use their whole move set, that no hit area appears with less than 0.3 s of warning, that they stay inside the arena, that a strong build defeats them, and that the end of the night removes them. `tests/combat.test.ts` covers all eight weapons at every level and the items that change play.
+
+Works: all weapons, both bosses and all elites were also looked at in Chromium on a bare arena. Fixed on the way: starting a run while another was open leaked the old one, and leaving pointer lock from inside the game was mistaken for a pause request.
+
+Does not: health and damage values are first guesses until phase 9.

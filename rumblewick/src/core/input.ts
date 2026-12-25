@@ -27,21 +27,25 @@ export class Input {
     document.addEventListener('pointerlockchange', () => {
       const was = this.locked;
       this.locked = document.pointerLockElement === this.el;
-      if (was && !this.locked && this.captured) this.onUnlock();
+      if (!was || this.locked) return;
+      if (this.leaving) { this.leaving = false; if (this.captured) this.lock(); } // released by the game itself and wanted back already
+      else if (this.captured) this.onUnlock();
     });
   }
+  private leaving = false; private retry = 0;
   /** True while gameplay wants the mouse. */
   captured = false;
   capture(on: boolean) {
     this.captured = on;
     if (on) this.lock();
-    else { this.dragging = false; if (document.pointerLockElement) document.exitPointerLock(); }
+    else { this.dragging = false; if (document.pointerLockElement) { this.leaving = true; document.exitPointerLock(); } }
   }
   private lock() {
     if (this.locked) return;
     try {
       const p = this.el.requestPointerLock() as unknown as Promise<void> | undefined;
-      p?.catch?.(() => {}); // refused: dragging still turns the camera
+      // Browsers refuse for about a second after Escape. Try once more; dragging turns the camera meanwhile.
+      p?.catch?.(() => { clearTimeout(this.retry); this.retry = window.setTimeout(() => { if (this.captured && !this.locked) (this.el.requestPointerLock() as unknown as Promise<void> | undefined)?.catch?.(() => {}); }, 1400); });
     } catch { /* same fallback */ }
   }
   down(...codes: string[]) { return codes.some((c) => this.keys.has(c)); }

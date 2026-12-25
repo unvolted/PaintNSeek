@@ -52,7 +52,7 @@ export class RunView {
     this.gate = B('gate', 1); this.gateGlow = B('gate_glow', 1, 'none');
     g.add(this.decals.mesh, this.particles.mesh, this.beams.batch.mesh, this.numbers.mesh, this.hero.root);
     this.arenaMat = new THREE.ShaderMaterial({
-      transparent: true, side: THREE.DoubleSide, depthWrite: false, uniforms: { t: { value: 0 }, c: { value: COL.arena }, k: { value: 0 } },
+      transparent: true, side: THREE.BackSide, depthWrite: false, uniforms: { t: { value: 0 }, c: { value: COL.arena }, k: { value: 0 } },
       vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: 'uniform float t, k; uniform vec3 c; varying vec2 u; void main(){ float a = u.x * 60.; float w = .5 + .5 * sin(a + sin(u.y * 7. - t * 1.4) * 1.6 + t * .6); float al = pow(1. - u.y, 2.2) * (.25 + .6 * smoothstep(.55, .75, w)); gl_FragColor = vec4(mix(c, vec3(1., .45, .3), u.y), al * k); #include <colorspace_fragment>\n }'.replace(' #include', '\n#include'),
     });
