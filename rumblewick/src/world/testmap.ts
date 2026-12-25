@@ -25,11 +25,13 @@ export function testMap(): LevelDef {
     { k: 'box', x: 10, z: -10, hx: 0.5, hz: 6, y0: 0, y1: 5, yaw: 0.5 },
   ];
   for (let i = 0; i < 8; i++) S.push({ k: 'box', x: 9, z: 6 + i * 0.8, hx: 2, hz: 0.4, y0: 0, y1: 0.35 * (i + 1), yaw: 0 });
+  for (const s of S) s.c = '#b9c0c4';
   const p = (x: number, z: number) => ({ x, y: terrain.height(x, z), z, yaw: 0 });
   return {
     id: 'test', seed: 0, half, terrain, solids: S, props: [],
     waterAt: (x, z) => (canal(z) > 0.05 && x < 7 ? -0.55 : -Infinity),
     spawn: p(0, 0), chests: [], shrines: [], urns: [], gate: p(-40, -5), plazaR: 0,
-    ground: new Uint8Array(terrain.n * terrain.n),
+    groundColor: (x, z) => ((Math.floor(x / 2) + Math.floor(z / 2)) & 1 ? '#8b9499' : '#7d868b'),
+    lamps: [], water: [{ x: -31, z: -30, w: 78, d: 14, y: -0.55 }], theme: 'test',
   };
 }

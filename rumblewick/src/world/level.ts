@@ -3,6 +3,7 @@ import { Terrain } from './terrain';
 import { Solid, Span, boundR, colliderFor, column } from './solids';
 
 export interface Prop { m: string; x: number; y: number; z: number; yaw: number; sx?: number; sy?: number; sz?: number; tint?: number }
+export interface Lamp { x: number; y: number; z: number; r: number; k: number }
 export interface Spot { x: number; y: number; z: number; yaw: number }
 
 /** Output of a map generator: pure data, no engine objects. */
@@ -21,8 +22,13 @@ export interface LevelDef {
   urns: Spot[];
   gate: Spot;
   plazaR: number;
-  /** Colour index per terrain vertex, chosen by the generator. */
-  ground: Uint8Array;
+  /** Ground colour (sRGB hex) at a point. */
+  groundColor: (x: number, z: number, y: number, slope: number) => string;
+  lamps: Lamp[];
+  /** Flat water sheets to draw. */
+  water: { x: number; z: number; w: number; d: number; y: number }[];
+  /** Flat outline for the minimap: 0 ground, 1 raised, 2 water. */
+  theme: 'test' | 'harbor' | 'greenhouse';
 }
 
 const BUCKET = 4;

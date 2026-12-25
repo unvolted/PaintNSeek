@@ -5,7 +5,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
  * a `column` query (vertical span at x,z) for everything else. Yaw follows the
  * Three.js convention: local +z maps to (sin yaw, cos yaw).
  */
-export type Solid =
+export type Solid = (
   | { k: 'box'; x: number; z: number; hx: number; hz: number; y0: number; y1: number; yaw: number }
   /** Ramp rising along local +z from y0 to y1, solid underneath. */
   | { k: 'wedge'; x: number; z: number; hx: number; hz: number; y0: number; y1: number; yaw: number }
@@ -13,7 +13,8 @@ export type Solid =
   | { k: 'plank'; x: number; z: number; hx: number; hz: number; y0: number; y1: number; t: number; yaw: number }
   /** Gable roof: ridge along local x, eaves at y0, ridge at y1. */
   | { k: 'gable'; x: number; z: number; hx: number; hz: number; y0: number; y1: number; yaw: number }
-  | { k: 'cyl'; x: number; z: number; r: number; y0: number; y1: number };
+  | { k: 'cyl'; x: number; z: number; r: number; y0: number; y1: number }
+) & { /** Colour for solids drawn as plain geometry. Without it the solid is invisible and a prop shows it. */ c?: string };
 
 export interface Span { lo: number; hi: number }
 
@@ -42,7 +43,7 @@ export function column(s: Solid, x: number, z: number, out: Span): boolean {
 export const boundR = (s: Solid) => (s.k === 'cyl' ? s.r : Math.hypot(s.hx, s.hz));
 
 /** Corner points for the convex kinds, in local space with y absolute. */
-export function hullPoints(s: Exclude<Solid, { k: 'cyl' }>): number[] {
+export function hullPoints(s: Extract<Solid, { hx: number }>): number[] {
   const { hx, hz, y0, y1 } = s;
   switch (s.k) {
     case 'box': return [-hx, y0, -hz, hx, y0, -hz, -hx, y0, hz, hx, y0, hz, -hx, y1, -hz, hx, y1, -hz, -hx, y1, hz, hx, y1, hz];

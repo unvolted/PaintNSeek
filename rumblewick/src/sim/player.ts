@@ -230,6 +230,9 @@ export class Player {
     if (hit && hit.normal.y > 0.05) { this.nx = hit.normal.x; this.ny = hit.normal.y; this.nz = hit.normal.z; } else { this.nx = this.nz = 0; this.ny = 1; }
   }
 
+  /** Push an outside change of x,y,z into the collider. */
+  sync() { this.col.setTranslation({ x: this.x, y: this.y + this.foot, z: this.z }); }
+
   get collider() { return this.col; }
   dispose() { this.world.removeCharacterController(this.kcc); }
 }
