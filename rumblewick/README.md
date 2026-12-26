@@ -28,4 +28,4 @@ Three heroes, eight weapons with eight designed levels each, ten passives, 25 it
 
 ## Work on it
 
-`CLAUDE.md` lists the commands and rules, `PLAN.md` the architecture, `docs/progress.md` what was tested in each phase. Models are built by the Blender scripts in `art-source/`. Audio is currently synthesized by `tools/audio/synth.py`; `docs/audio-plan.md` describes the planned ElevenLabs version and its cost.
+`CLAUDE.md` lists the commands and rules, `PLAN.md` the architecture, `docs/progress.md` what was tested in each phase. Models are built by the Blender scripts in `art-source/`. Audio is synthesized by `tools/audio/synth.py`. `docs/audio-plan.md` describes an optional ElevenLabs version and its cost.

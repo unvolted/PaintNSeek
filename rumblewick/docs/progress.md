@@ -62,7 +62,7 @@ Does not: a mortal bot rarely survives past minute five. That is a balance matte
 
 Works: effects with three variations and pitch jitter, XP notes that rise with the pickup streak, a slide loop that follows speed, panning and distance, a limit of 26 voices, separate music and effects volume, music for the menu, both maps, the boss and the endless night. Checked in Chromium by reading the mixer state through a whole run: every file loaded, every track switched, no console problems.
 
-Does not: the shipped audio is a synthesized stand-in. ElevenLabs generation waits for the owner's approval. Levels and spectra were measured, but nobody has listened to the mix.
+Does not: the shipped audio is synthesized, not recorded or generated with ElevenLabs. Levels and spectra were measured, but nobody has listened to the mix.
 
 ## Phase 8: interface, unlocks, saving
 
@@ -82,4 +82,4 @@ Balance: the first four minutes are easier, the starting weapons hit harder, bos
 
 Fixed on the way: enemies, particles and damage numbers near the lens covered the view. They now dissolve or shrink.
 
-Does not: this machine has no graphics card, so 60 fps on a laptop has not been measured. Balance comes from a bot, not from human players. ElevenLabs audio waits for approval.
+Does not: this machine has no graphics card, so 60 fps on a laptop has not been measured. Balance comes from a bot, not from human players. The owner decided to keep the synthesized audio, so no ElevenLabs audio was generated.

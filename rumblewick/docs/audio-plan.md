@@ -1,6 +1,6 @@
 # Audio plan
 
-**Status: waiting for approval. Nothing has been generated with ElevenLabs and no credits have been spent.** The game currently ships audio from the built-in synthesizer (`npm run audio:synth`), which is free and works offline.
+**Status: not in use. The owner decided on 2026-12-26 to keep the synthesized audio. Nothing has been generated with ElevenLabs and no credits have been spent.** This plan stays here in case that changes. The game ships audio from the built-in synthesizer (`npm run audio:synth`), which is free and works offline.
 
 ## Estimated cost
 
@@ -13,7 +13,7 @@
 
 Rates come from the ElevenLabs estimate function: 22.0 credits per second for one effect request with four takes (`eleven_text_to_sound_v3`), 13.7 credits per second for music (`eleven_music_v2_5`). The best takes fill the variations, so three variations cost the same as one. At the last check the account had a limit of 10,000 credits with none used.
 
-## Steps after approval
+## Steps if the owner approves generation later
 
 1. Generate each request with the prompt below. Music uses the instrumental setting.
 2. Save the takes as `audio-raw/<name>_<n>.mp3` and `audio-raw/music_<track>.mp3`, after moving the synthesized raw files away.
