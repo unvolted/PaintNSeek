@@ -76,7 +76,7 @@ test('Pocket Moon lowers gravity, Moth-Eaten Cape glides, Bottomless Purse scale
   const r = quiet(); r.giveItem(IT.purse); run(r, 0.05); const p = r.power; r.coins = 300; run(r, 0.05); expect(r.power).toBeCloseTo(p * 1.3, 2);
 });
 test('Twin Postmark and Runaway Metronome add extra attacks', () => {
-  const fires = (id?: string) => { const r = quiet(); r.god = true; r.addWeapon('foghorn'); r.addWeapon('kite'); if (id) for (let i = 0; i < 3; i++) r.giveItem(IT[id]); const e = r.en.spawn(r, EN.wardrobe, 4, 0, 0); r.en.hp[e] = 1e9; r.en.speed[e] = 0; r.en.timer[e] = 1e9; r.ev.n = 0; let n = 0; for (let i = 0; i < 1200; i++) { r.tick(noIntent()); n += count(r, E.Fire); } return n; };
+  const fires = (id?: string) => { const r = quiet(); r.god = true; r.addWeapon('foghorn'); r.addWeapon('kite'); if (id) for (let i = 0; i < 3; i++) r.giveItem(IT[id]); const e = r.en.spawn(r, EN.wardrobe, 4, 0, 0); r.en.hp[e] = 1e9; r.en.speed[e] = 0; r.en.timer[e] = 1e9; r.ev.n = 0; let n = 0; for (let i = 0; i < 1200; i++) { r.en.x[e] = 4; r.en.z[e] = 0; r.en.kx[e] = r.en.kz[e] = 0; r.tick(noIntent()); n += count(r, E.Fire); } return n; };
   const base = fires(); expect(fires('postmark')).toBeGreaterThan(base * 1.2); expect(fires('metronome')).toBeGreaterThan(base * 1.1);
 });
 test('Hungry Teacup grows with kills', () => {

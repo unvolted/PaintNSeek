@@ -10,14 +10,14 @@ export interface EnemyDef {
   color: string;
 }
 export const ENEMIES: EnemyDef[] = [
-  { id: 'teapot', name: 'Hopping Teapot', hp: 14, speed: 4.3, damage: 8, radius: 0.55, height: 1.1, xp: 1, coin: 0.3, push: 1, climb: 6, move: 'hop', color: '#5fa3a8' },
-  { id: 'coatrack', name: 'Coat Rack', hp: 44, speed: 2.9, damage: 15, radius: 0.6, height: 2.7, xp: 3, coin: 0.4, push: 0.6, climb: 4, move: 'walk', color: '#8a5a3c' },
-  { id: 'umbrella', name: 'Stray Umbrella', hp: 20, speed: 5.4, damage: 9, radius: 0.65, height: 1.2, xp: 2, coin: 0.3, push: 1.5, climb: 20, move: 'fly', color: '#b04a5a' },
-  { id: 'wardrobe', name: 'Wardrobe', hp: 210, speed: 2.1, damage: 22, radius: 1.1, height: 2.6, xp: 12, coin: 1, push: 0.15, climb: 3, move: 'walk', color: '#7a4a2e' },
+  { id: 'teapot', name: 'Hopping Teapot', hp: 13, speed: 4.3, damage: 6, radius: 0.55, height: 1.1, xp: 1, coin: 0.3, push: 1, climb: 6, move: 'hop', color: '#5fa3a8' },
+  { id: 'coatrack', name: 'Coat Rack', hp: 40, speed: 2.9, damage: 12, radius: 0.6, height: 2.7, xp: 3, coin: 0.4, push: 0.6, climb: 4, move: 'walk', color: '#8a5a3c' },
+  { id: 'umbrella', name: 'Stray Umbrella', hp: 18, speed: 5.4, damage: 7, radius: 0.65, height: 1.2, xp: 2, coin: 0.3, push: 1.5, climb: 20, move: 'fly', color: '#b04a5a' },
+  { id: 'wardrobe', name: 'Wardrobe', hp: 210, speed: 2.1, damage: 18, radius: 1.1, height: 2.6, xp: 12, coin: 1, push: 0.15, climb: 3, move: 'walk', color: '#7a4a2e' },
   { id: 'candlestick', name: 'Candlestick', hp: 26, speed: 3.6, damage: 7, radius: 0.5, height: 1.7, xp: 3, coin: 0.4, push: 0.9, climb: 5, move: 'shoot', color: '#e0a13c' },
   { id: 'slipper', name: 'Loose Slipper', hp: 8, speed: 6, damage: 5, radius: 0.4, height: 0.6, xp: 1, coin: 0.08, push: 1.4, climb: 7, move: 'hop', color: '#b04a5a' },
-  { id: 'clock', name: 'Old Tock', hp: 11500, speed: 4.4, damage: 26, radius: 2.1, height: 7, xp: 0, coin: 0, push: 0, climb: 9, move: 'boss', color: '#f2b447' },
-  { id: 'piano', name: 'Baroness Forte', hp: 13500, speed: 3.4, damage: 26, radius: 2.5, height: 4, xp: 0, coin: 0, push: 0, climb: 9, move: 'boss', color: '#d9583b' },
+  { id: 'clock', name: 'Old Tock', hp: 19000, speed: 4.4, damage: 26, radius: 2.1, height: 7, xp: 0, coin: 0, push: 0, climb: 9, move: 'boss', color: '#f2b447' },
+  { id: 'piano', name: 'Baroness Forte', hp: 21000, speed: 3.4, damage: 26, radius: 2.5, height: 4, xp: 0, coin: 0, push: 0, climb: 9, move: 'boss', color: '#d9583b' },
 ];
 export const EN: Record<EnemyId, number> = Object.fromEntries(ENEMIES.map((e, i) => [e.id, i])) as Record<EnemyId, number>;
 

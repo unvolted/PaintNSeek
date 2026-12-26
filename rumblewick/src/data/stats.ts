@@ -10,7 +10,7 @@ export type StatKey = keyof Stats;
 export type Mods = Partial<Stats>;
 
 export const BASE_STATS: Stats = {
-  maxHp: 100, regen: 0.2, armor: 0,
+  maxHp: 100, regen: 0.5, armor: 0,
   damage: 1, attackSpeed: 1, projectiles: 0, area: 1,
   crit: 0.05, critDamage: 2, knockback: 1, duration: 1,
   moveSpeed: 1, jumps: 1, jumpHeight: 1, gravity: 1,

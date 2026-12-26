@@ -58,7 +58,9 @@ export class Particles {
   private d: Float32Array; private mt = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Euler(); private s = new V(); private v = new V();
   constructor(readonly cap = 1100) {
     const g = new THREE.OctahedronGeometry(1, 0);
-    this.mesh = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial(), cap);
+    const m = new THREE.MeshBasicMaterial(); // bits close to the lens shrink, so they never cover the view
+    m.onBeforeCompile = (k) => { k.vertexShader = k.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position * smoothstep(1.5, 6., -(modelViewMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).z);'); };
+    this.mesh = new THREE.InstancedMesh(g, m, cap);
     this.mesh.setColorAt(0, new THREE.Color()); this.mesh.frustumCulled = false;
     this.d = new Float32Array(cap * 11);
   }
@@ -152,7 +154,7 @@ export class Numbers {
       transparent: true, depthTest: false, depthWrite: false, uniforms: { t: { value: tex } },
       // aP = world position + glyph, aQ = x offset in glyphs, size, colour index, alpha
       vertexShader: `attribute vec4 aP; attribute vec4 aQ; varying vec2 u; varying vec2 k;
-        void main(){ u = vec2((aP.w + uv.x) / 16., uv.y); k = aQ.zw; vec4 v = viewMatrix * vec4(aP.xyz, 1.); float s = aQ.y * max(1., -v.z * .055);
+        void main(){ u = vec2((aP.w + uv.x) / 16., uv.y); k = aQ.zw; vec4 v = viewMatrix * vec4(aP.xyz, 1.); float s = aQ.y * max(1., -v.z * .055) * clamp(-v.z / 8. - .15, 0., 1.);
           v.xy += (position.xy + vec2(aQ.x * .62, 0.)) * s; gl_Position = projectionMatrix * v; }`,
       fragmentShader: `uniform sampler2D t; varying vec2 u; varying vec2 k;
         void main(){ vec4 c = texture2D(t, u); if (c.a < .1) discard; vec3 col = k.x > 1.5 ? vec3(.55, .95, .55) : k.x > .5 ? vec3(1., .72, .15) : vec3(1., .97, .9); gl_FragColor = vec4(c.rgb * col, c.a * k.y); }`,

@@ -4,7 +4,7 @@ export const RUN = {
   weaponSlots: 4,
   passiveSlots: 6,
   weaponLevelCap: 30,
-  invuln: 0.45,
+  invuln: 0.6,
   /** Damage taken = raw * armorK / (armorK + armor). */
   armorK: 40,
   lifeStealCap: 9, // health per second
@@ -32,17 +32,17 @@ export const SPAWN = {
   cap: 500, endlessCap: 600,
   ringMin: 24, ringMax: 38, recycle: 62,
   /** Target number of living enemies at each minute mark. */
-  target: [12, 34, 60, 90, 125, 165, 215, 275, 345, 420, 500],
+  target: [12, 26, 44, 68, 98, 135, 185, 245, 320, 405, 500],
   /** Spawns per second at each minute mark. */
-  rate: [2.6, 4.5, 6.5, 8.5, 11, 14, 17, 21, 25, 30, 34],
+  rate: [2.4, 3.8, 5.4, 7.4, 9.8, 12.5, 16, 20, 25, 30, 34],
   /** Health and damage multiplier: 1 + a*m + b*m^2. */
-  hp: [0.34, 0.115], dmg: [0.06, 0.006], speed: [0.012, 0],
+  hp: [0.24, 0.1], dmg: [0.04, 0.006], speed: [0.012, 0],
   eliteEvery: [75, 34], // seconds between elites at the start and at the end
-  eliteFirst: 80,
+  eliteFirst: 100,
   /** Rush events: many enemies of one type arrive together. */
   rushes: [
-    { at: 120, type: 'teapot', count: 45 },
-    { at: 240, type: 'umbrella', count: 45 },
+    { at: 120, type: 'teapot', count: 26 },
+    { at: 240, type: 'umbrella', count: 32 },
     { at: 360, type: 'candlestick', count: 28 },
     { at: 450, type: 'wardrobe', count: 12 },
     { at: 540, type: 'teapot', count: 110 },

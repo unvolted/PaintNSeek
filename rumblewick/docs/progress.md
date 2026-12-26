@@ -71,3 +71,15 @@ Works: main menu, hero and map choice, upgrade cards, pause with full statistics
 Fixed on the way: item notices covered the settings panel, and the reroll icon was too dark.
 
 Does not: the game needs a keyboard and mouse. Touch and gamepads are not supported.
+
+## Phase 9: balance, fixes, polish
+
+Balance: the first four minutes are easier, the starting weapons hit harder, bosses last longer. With starting weapons and no perks, a bot that can die wins 6 of 24 nights (four per hero and map, seed 5000). Before tuning it won none.
+
+`node tools/play.mjs` meets the game like a new player: real clicks and keys for the menus, movement, an upgrade, pause and settings, then bot-played nights with workshop purchases until a boss falls, an unlock, a reload and a new night. It passes without console problems. A bot run (hero set invulnerable) also beat the piano in the greenhouse in Chromium.
+
+500 enemies, main-thread mean per call in Chromium: simulation tick 0.6 to 0.7 ms, scene update 0.4 ms, draw submission 3 to 5 ms, about 50 draw calls and 210,000 to 400,000 triangles.
+
+Fixed on the way: enemies, particles and damage numbers near the lens covered the view. They now dissolve or shrink.
+
+Does not: this machine has no graphics card, so 60 fps on a laptop has not been measured. Balance comes from a bot, not from human players. ElevenLabs audio waits for approval.

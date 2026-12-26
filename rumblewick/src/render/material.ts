@@ -61,6 +61,10 @@ vWorld = (modelMatrix * wp).xyz;`);
       .replace('#include <common>', `#include <common>
 uniform sampler2D uLamp; uniform float uHalf, uFlash, uTime; uniform vec3 uRim; varying float vGlow; varying vec3 vWorld; varying vec3 vFx;`)
       .replace('#include <opaque_fragment>', `
+${inst ? `{ // whatever stands right in front of the lens dissolves, so the hero stays visible
+  vec2 g = mod(floor(gl_FragCoord.xy), 4.); float d = mod(g.x * 5. + g.y * 7. + floor(g.y * .5) * 2., 16.) / 16.;
+  if (smoothstep(2.6, 5.4, length(vViewPosition)) <= d) discard;
+}` : ''}
 vec4 lamp = texture2D(uLamp, vWorld.xz / (2. * uHalf) + .5);
 float lift = clamp(1. - abs(vWorld.y - lamp.a * 40. + 5. - 1.) / 9., 0., 1.);
 outgoingLight += diffuseColor.rgb * lamp.rgb * lift * 2.4;
